@@ -3,6 +3,25 @@ import numpy as np
 import tensorflow as tf
 from PIL import Image
 import cv2
+import streamlit as st
+import pickle
+import os
+import requests
+
+MODEL_URL = "https://drive.google.com/uc?id=1AbCDefGhIJkLmnoP"
+MODEL_PATH = "model.pkl"
+
+def download_model():
+    if not os.path.exists(MODEL_PATH):
+        with st.spinner("Downloading model..."):
+            response = requests.get(MODEL_URL)
+            with open(MODEL_PATH, "wb") as f:
+                f.write(response.content)
+
+download_model()
+
+with open(MODEL_PATH, "rb") as f:
+    model = pickle.load(f)
 
 # Set page config
 st.set_page_config(page_title="🌳 Forest Segmentation", layout="centered")
